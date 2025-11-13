@@ -85,13 +85,13 @@ const Exercise3d = () => {
 const Exercise4 = () => {
     return (
         <View style={styles.parent}>
-            <View style={[styles.square, { backgroundColor: "skyblue" }]}>
+            <View style={[styles.child, { backgroundColor: "skyblue" }]}>
                 <Text>Square 1</Text>
             </View>
-            <View style={[styles.square, { backgroundColor: "lightgreen" }]}>
+            <View style={[styles.child, { backgroundColor: "lightgreen" }]}>
                 <Text>Square 2</Text>
             </View>
-            <View style={[styles.square, { backgroundColor: "lightcoral" }]}>
+            <View style={[styles.child, { backgroundColor: "lightcoral" }]}>
                 <Text>Square 3</Text>
             </View>
         </View>
