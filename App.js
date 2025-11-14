@@ -40,11 +40,11 @@ const Exercise3a = () => {
             </View>
 
             <View style={styles.greenBox}>
-                <Text style={styles.boxText, {backgroundColor: 'skyblue'}}>Child Two</Text>
+                <Text style={[styles.boxText, {backgroundColor: 'skyblue'}]}>Child Two</Text>
             </View>
 
             <View style={styles.greenBox}>
-                <Text style={styles.boxText, {backgroundColor: 'steelblue'}}>Child Three</Text>
+                <Text style={[styles.boxText, {backgroundColor: 'steelblue'}]}>Child Three</Text>
             </View>
         </View>
     );
