@@ -32,66 +32,61 @@ const Exercise2 = () => {
     );
 };
 
+// 3A: children laid out horizontally
 const Exercise3a = () => {
     return (
-        <View style={{flexDirection: 'row'}}>
-            <View style={styles.greenBox}>
-                <Text style={[styles.boxText, styles.title, {backgroundColor: 'powderblue'}]}>Child One</Text>
-            </View>
-
-            <View style={styles.greenBox}>
-                <Text style={[styles.boxText, {backgroundColor: 'skyblue'}]}>Child Two</Text>
-            </View>
-
-            <View style={styles.greenBox}>
-                <Text style={[styles.boxText, {backgroundColor: 'steelblue'}]}>Child Three</Text>
-            </View>
+        <View style={[styles.parent, { flexDirection: 'row', marginTop: 30 }]}>
+            <Text style={[styles.child, { backgroundColor: 'powderblue' }]}>Child One</Text>
+            <Text style={[styles.child, { backgroundColor: 'skyblue' }]}>Child Two</Text>
+            <Text style={[styles.child, { backgroundColor: 'steelblue' }]}>Child Three</Text>
         </View>
     );
 };
 
+// 3B: each child takes equal space
 const Exercise3b = () => {
     return (
-        <View style={styles.parent}>
-            <Text style={[styles.child, {backgroundColor: 'powderblue'}]}>Child One</Text>
-            <Text style={[styles.child, {backgroundColor: 'skyblue'}]}>Child Two</Text>
-            <Text style={[styles.child, {backgroundColor: 'steelblue'}]}>Child Three</Text>
+        <View style={[styles.parent, { flex: 1, flexDirection: 'column', marginTop: 30 }]}>
+            <Text style={[styles.child, { flex: 1, backgroundColor: 'powderblue' }]}>Child One</Text>
+            <Text style={[styles.child, { flex: 1, backgroundColor: 'skyblue' }]}>Child Two</Text>
+            <Text style={[styles.child, { flex: 1, backgroundColor: 'steelblue' }]}>Child Three</Text>
         </View>
     );
 };
 
+// 3C: Child One maxWidth 90, Child Three maxHeight 120
 const Exercise3c = () => {
     return (
-        <View style={styles.parent}>
-            <View style={{ width: 120 }}>
-                <Text style={[styles.child, {backgroundColor: 'powderblue'}]}>Child One</Text>
-            </View>
-            <Text style={[styles.child, {backgroundColor: 'skyblue'}]}>Child Two</Text>
-            <Text style={[styles.child, {backgroundColor: 'steelblue'}]}>Child Three</Text>
+        <View style={[styles.parent, { flex: 1, flexDirection: 'column', marginTop: 30 }]}>
+            <Text style={[styles.child, { flex: 1, maxWidth: 90, backgroundColor: 'powderblue' },]}>Child One</Text>
+            <Text style={[styles.child, { flex: 1, backgroundColor: 'skyblue' },]}>Child Two</Text>
+            <Text style={[styles.child, { flex: 1, maxHeight: 120, backgroundColor: 'steelblue' },]}>Child Three</Text>
         </View>
     );
 };
 
+// 3D: flex ratios 1 : 2 : 3 horizontally
 const Exercise3d = () => {
     return (
-        <View style={[styles.parent, { flexDirection: "row" }]}>
-            <Text style={[styles.child, { flex: 1, backgroundColor: "powderblue" }]}>Child One</Text>
-            <Text style={[styles.child, { flex: 2, backgroundColor: "skyblue" }]}>Child Two</Text>
-            <Text style={[styles.child, { flex: 3, backgroundColor: "steelblue" }]}>Child Three</Text>
+        <View style={[styles.parent, { flexDirection: 'row', marginTop: 30 }]}>
+            <Text style={[styles.child, { flex: 1, backgroundColor: 'powderblue' },]}>Child One</Text>
+            <Text style={[styles.child, { flex: 2, backgroundColor: 'skyblue' },]}>Child Two</Text>
+            <Text style={[styles.child, { flex: 3, backgroundColor: 'steelblue' },]}>Child Three</Text>
         </View>
     );
 };
 
+// 4: three 80x80 squares, centred both ways
 const Exercise4 = () => {
     return (
-        <View style={styles.parent}>
-            <View style={[styles.child, { backgroundColor: "skyblue" }]}>
+        <View style={styles.parent4}>
+            <View style={[styles.child4, { backgroundColor: 'skyblue' }]}>
                 <Text>Square 1</Text>
             </View>
-            <View style={[styles.child, { backgroundColor: "lightgreen" }]}>
+            <View style={[styles.child4, { backgroundColor: 'lightgreen' }]}>
                 <Text>Square 2</Text>
             </View>
-            <View style={[styles.child, { backgroundColor: "lightcoral" }]}>
+            <View style={[styles.child4, { backgroundColor: 'lightcoral' }]}>
                 <Text>Square 3</Text>
             </View>
         </View>
@@ -99,6 +94,7 @@ const Exercise4 = () => {
 };
 
 const styles = StyleSheet.create({
+    // Exercise 2
     greenBox: {
         width: 100,
         height: 100,
@@ -114,23 +110,35 @@ const styles = StyleSheet.create({
     title: {
         fontWeight: 'bold',
     },
+
+    // Exercise 3
     parent: {
-        flex: 1,
-        backgroundColor: "whitesmoke",
-        marginTop: 30,
-        flexDirection: "row",
-        justifyContent: "center",
-        alignItems: "center",
+        backgroundColor: '#F5fcff',
+        borderColor: '#0099AA',
+        borderWidth: 5,
     },
     child: {
+        borderWidth: 2,
+        textAlign: 'center',
+        fontSize: 24,
+    },
+
+    // Exercise 4
+    parent4: {
+        flex: 1,
+        backgroundColor: 'whitesmoke',
+        marginTop: 30,
+        flexDirection: "row",
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    child4: {
         width: 80,
         height: 80,
         margin: 10,
-        borderWidth: 2,
-        borderColor: "black",
-        justifyContent: "center",
-        alignItems: "center",
+        justifyContent: 'center',
+        alignItems: 'center',
     },
 });
 
-export default Exercise3c;
+export default Exercise4;
